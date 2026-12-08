@@ -6,6 +6,7 @@ import useAuth from '../../hooks/authContext'
 import { needsLogin } from '../../lib/auth'
 import { EXPENSE, INCOME, KIND_THEME, kindOfRow, toKind } from '../../lib/kind'
 import useCategoryTiles from '../../hooks/useCategoryTiles'
+import PushSettings from './PushSettings'
 
 function TemplateSettingsView() {
   const userName = useUserName()
@@ -231,6 +232,7 @@ function TemplateSettingsView() {
         ))}
       </div>
 
+      {loggedIn && <PushSettings />}
       {loggedIn && (
         <div className="flex items-center justify-between px-4 py-4 text-xs text-gray-400">
           <span className="truncate">ログイン中{email && `: ${email}`}</span>

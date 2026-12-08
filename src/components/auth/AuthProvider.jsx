@@ -3,6 +3,7 @@ import { supabase } from '../../supabaseClient'
 import { AuthContext } from '../../hooks/authContext'
 import { hasStoredSession } from '../../lib/auth'
 import LoginSheet from './LoginSheet'
+import { disablePush } from '../../lib/push'
 
 function AuthProvider({ children }) {
   // 起動を待たせないよう、通信せず端末の保存情報だけで判定する
@@ -22,7 +23,11 @@ function AuthProvider({ children }) {
   const requestLogin = useCallback((onSuccess) => setLoginRequest({ onSuccess }), [])
 
   // 他の端末のログインは残す
-  const logout = useCallback(() => supabase.auth.signOut({ scope: 'local' }), [])
+  const logout = useCallback(async () => {
+    // 他の人がこの端末でログインしたとき、前の人宛ての通知が届かないようにする
+    await disablePush().catch((error) => console.error('通知の停止失敗', error))
+    await supabase.auth.signOut({ scope: 'local' })
+  }, [])
 
   const handleSuccess = () => {
     const onSuccess = loginRequest?.onSuccess

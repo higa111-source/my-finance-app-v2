@@ -25,4 +25,6 @@ npm run dev
 
 `master` ブランチに push すると、GitHub Actions（`.github/workflows/deploy.yml`）が自動でビルドし、[GitHub Pages](https://higa111-source.github.io/my-finance-app-v2/) に公開します。
 
+PUSH 通知の準備は `supabase/PUSH_SETUP.md` を参照。
+
 手動で再デプロイしたいときは、GitHub の Actions タブで「Deploy to GitHub Pages」を選び、「Run workflow」を実行してください。
